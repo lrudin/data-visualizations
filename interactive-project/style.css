@@ -1,0 +1,130 @@
+:root {
+  --bg: #fcfcfb;
+  --card: #ffffff;
+  --ink: #1f1e1c;
+  --ink-2: #52514e;
+  --ink-3: #8a8983;
+  --line: #e8e7e3;
+  --accent: #eb6834;   /* guesses and highlights */
+  --blue: #2a78d6;     /* actual values */
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+body > * { max-width: 1240px; margin-left: auto; margin-right: auto; }
+
+.intro { padding: 48px 24px 8px; }
+.kicker { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; color: var(--ink-3); margin: 0; }
+h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.1; margin: 6px 0 12px; }
+.lede { font-size: 19px; color: var(--ink-2); max-width: 720px; margin: 0; }
+h2 { font-size: 22px; margin: 0 0 6px; }
+h3 { font-size: 14px; margin: 0 0 8px; }
+.muted { color: var(--ink-2); }
+.note { color: var(--ink-3); font-size: 13px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  margin: 24px;
+}
+@media (min-width: 1288px) { .card { margin: 24px auto; } }
+
+select, input, button { font: inherit; font-size: 14px; }
+select, input[type=search] {
+  border: 1px solid #c9c8c2; border-radius: 6px; padding: 5px 8px; background: #fff; color: var(--ink);
+}
+button { cursor: pointer; }
+button.primary {
+  background: var(--ink); color: #fff; border: 0; border-radius: 6px; padding: 7px 16px; font-weight: 600;
+}
+button.primary:disabled { opacity: .4; cursor: default; }
+
+/* Guess */
+#guess-chart { width: 100%; display: block; margin: 8px 0; touch-action: none; }
+.guess-actions { display: flex; gap: 14px; align-items: center; }
+.guess .handle { cursor: ew-resize; }
+
+/* Controls */
+.controls {
+  display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center;
+  padding: 12px 0; margin: 8px 0 16px;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; background: var(--card); z-index: 5;
+  font-size: 14px; color: var(--ink-2);
+}
+.controls label, .ctl { display: flex; align-items: center; gap: 8px; }
+.seg { display: inline-flex; border: 1px solid #c9c8c2; border-radius: 6px; overflow: hidden; }
+.seg button { border: 0; background: #fff; padding: 5px 11px; color: var(--ink); }
+.seg button + button { border-left: 1px solid #e0dfda; }
+.seg button[aria-pressed=true] { background: var(--ink); color: #fff; }
+
+/* Explorer layout */
+.explorer-body { display: grid; grid-template-columns: 1fr 320px; gap: 32px; }
+.main-chart { min-width: 0; }
+.headline h3 { font-size: 24px; margin: 0; }
+.headline .year { font-size: 12px; color: var(--ink-3); font-weight: 400; margin-left: 8px; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 4px 0 14px; }
+.stat { display: flex; align-items: baseline; gap: 8px; color: var(--ink-2); font-size: 14px; max-width: 320px; }
+.stat strong { font-size: 34px; color: #184f95; font-variant-numeric: tabular-nums; }
+#summary-bar { display: block; width: 100%; margin-bottom: 18px; }
+#summary-bar .seg { cursor: pointer; outline: none; }
+#summary-bar .seg:focus-visible rect { stroke: var(--ink); }
+#dots { display: block; width: 100%; overflow: visible; }
+.dot-label { font-size: 13px; font-weight: 600; fill: var(--ink); pointer-events: none; }
+.dot-label .pct { font-weight: 400; fill: var(--ink-2); font-size: 12px; }
+.dot-label.focused { fill: var(--accent); }
+rect.hit { fill: transparent; stroke: transparent; stroke-width: 1.5; cursor: pointer; outline: none; }
+rect.hit:hover, rect.hit:focus-visible { stroke: #c9c8c2; }
+rect.hit.active { stroke: var(--accent); }
+
+.side { border-left: 1px solid var(--line); padding-left: 24px; font-size: 14px; }
+.side-block { margin-bottom: 22px; }
+.search { position: relative; }
+.search input { width: 100%; }
+#job-results {
+  list-style: none; margin: 4px 0 0; padding: 0; position: absolute; left: 0; right: 0; z-index: 10;
+  background: #fff; border: 1px solid #c9c8c2; border-radius: 6px; max-height: 260px; overflow-y: auto;
+}
+#job-results:empty { display: none; }
+#job-results li { padding: 6px 10px; cursor: pointer; }
+#job-results li:hover, #job-results li[aria-selected=true] { background: #f2f1ed; }
+.job-card { margin-top: 10px; padding: 10px 12px; border: 2px solid var(--accent); border-radius: 8px; }
+.job-card .title { font-weight: 700; }
+.job-card button { border: 0; background: none; color: var(--ink-3); padding: 0; margin-top: 4px; text-decoration: underline; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+#detail p { margin: 0 0 10px; }
+.detail-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.detail-head h3 { font-size: 17px; }
+.close { border: 0; background: none; color: var(--ink-3); font-size: 16px; padding: 0 2px; }
+.label-sm { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); margin: 14px 0 6px !important; }
+.mix { display: flex; height: 14px; border-radius: 4px; overflow: hidden; gap: 2px; }
+.examples { list-style: none; padding: 0; margin: 0; }
+.examples li { margin-bottom: 8px; line-height: 1.4; }
+.bars { display: grid; gap: 5px; }
+.bar-row { display: grid; grid-template-columns: 112px 1fr 34px; gap: 8px; align-items: center; font-size: 12px; }
+.bar-label { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar { height: 10px; background: #f0efeb; border-radius: 3px; overflow: hidden; }
+.bar span { display: block; height: 100%; border-radius: 3px; }
+.bar-val { text-align: right; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+#scatter { width: 100%; display: block; }
+.axis text { fill: var(--ink-3); font-size: 11px; }
+.axis path, .axis line { stroke: var(--line); }
+
+.about { padding: 8px 24px 48px; max-width: 760px; }
+
+/* Narrow screens: stack everything */
+@media (max-width: 1000px) {
+  .explorer-body { grid-template-columns: 1fr; }
+  .side { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 18px; }
+}
+@media (max-width: 700px) {
+  .controls { position: static; }  /* sticky controls would cover a phone screen */
+  .card { margin: 16px; padding: 16px; }
+}

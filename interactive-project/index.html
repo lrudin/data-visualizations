@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who Works Next to AI?</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+</head>
+<body>
+  <header class="intro">
+    <p class="kicker">Generative AI and the world's workforce</p>
+    <h1>Who works next to AI?</h1>
+    <p class="lede">
+      Generative AI can already do parts of many jobs. But how many workers that touches depends on
+      what kinds of jobs a country has, and on whether you're a woman or a man.
+    </p>
+  </header>
+
+  <!-- Intro: guess first -->
+  <section class="guess card" aria-labelledby="guess-title">
+    <h2 id="guess-title">First, a guess</h2>
+    <p>
+      What share of businesses in <select id="guess-country" aria-label="Country to guess"></select>
+      do you think use AI? Drag the orange bar, then reveal the answer.
+    </p>
+    <svg id="guess-chart" role="img" aria-label="Guess compared with actual share of businesses using AI"></svg>
+    <div class="guess-actions">
+      <button id="guess-reveal" class="primary">Reveal</button>
+      <span id="guess-result" class="muted" aria-live="polite"></span>
+    </div>
+    <p class="note" id="guess-note"></p>
+  </section>
+
+  <!-- Centerpiece -->
+  <section class="explorer card" aria-labelledby="explorer-title">
+    <h2 id="explorer-title">Inside one workforce</h2>
+    <p class="muted">
+      Each dot is 0.5% of a country's workers, colored by how exposed their kind of job is to generative AI.
+      <strong>Click an occupation group or an exposure level to drill down.</strong>
+    </p>
+
+    <div class="controls" role="group" aria-label="Chart controls">
+      <label>Country <select id="country"></select></label>
+      <div class="ctl">
+        <span>Workers</span>
+        <div class="seg" id="sex-toggle">
+          <button data-value="all" aria-pressed="true">All</button>
+          <button data-value="women" aria-pressed="false">Women</button>
+          <button data-value="men" aria-pressed="false">Men</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <span>Group dots by</span>
+        <div class="seg" id="group-toggle">
+          <button data-value="occupation" aria-pressed="true">Occupation</button>
+          <button data-value="exposure" aria-pressed="false">Exposure level</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="explorer-body">
+      <div class="main-chart">
+        <div id="headline" class="headline"></div>
+        <svg id="summary-bar" role="img" aria-label="Share of workers at each exposure level"></svg>
+        <svg id="dots" role="img" aria-label="Dot chart of the workforce by occupation and exposure level"></svg>
+      </div>
+
+      <aside class="side">
+        <div class="side-block">
+          <h3>Find your job</h3>
+          <div class="search">
+            <input id="job-search" type="search" placeholder="e.g. accountant, nurse, driver" autocomplete="off"
+                   aria-label="Search occupations">
+            <ul id="job-results" role="listbox"></ul>
+          </div>
+          <div id="job-card" class="job-card" hidden></div>
+        </div>
+        <div class="side-block" id="detail" aria-live="polite"></div>
+        <div class="side-block">
+          <h3>Exposure vs. business AI use</h3>
+          <svg id="scatter" role="img" aria-label="Scatter of workforce exposure against business AI use"></svg>
+          <p class="note" id="scatter-note"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="about">
+    <h2>What "exposure" means</h2>
+    <p>
+      The ILO split about 2,500 occupations into tasks and scored each task by how much of it current generative AI
+      could do. Occupations were then placed in levels from <em>not exposed</em> to <em>highest exposure</em>
+      (the ILO's Gradients 1 to 4 count as exposed). Exposure measures <strong>technical potential, not job loss</strong>:
+      a highly exposed job may change rather than disappear.
+    </p>
+    <p class="note">
+      Method: each country's workers are split across nine occupation groups (ILOSTAT, latest year available). Within each
+      group, the mix of exposure levels comes from the ILO's occupation scores, with every occupation counted equally.
+      The same mix is used for every country, which is a simplification.
+    </p>
+    <p class="note">
+      Sources: ILOSTAT, employment by sex and occupation; Gmyrek et al. (2025), ILO Working Paper 140, generative AI exposure
+      scores; OECD, ICT Access and Usage by Businesses; World Bank country classifications.
+    </p>
+  </section>
+
+  <script src="main.js"></script>
+</body>
+</html>
